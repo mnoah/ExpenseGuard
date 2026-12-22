@@ -1,0 +1,18 @@
+<h1>ExpenseGuard</h1>
+<nav>
+  <a routerLink="/expenses">Expenses</a>
+</nav>
+<hr />
+<router-outlet />
+
+<nav>
+  <a routerLink="/expenses">Expenses</a> |
+  <a routerLink="/expenses/new">Add expense</a> |
+
+    @if (auth.isLoggedIn()) {
+
+    <button (click)="auth.logout()">Log out</button>
+  } @else {
+    <button (click)="auth.login()">Log in</button>
+  }
+</nav>

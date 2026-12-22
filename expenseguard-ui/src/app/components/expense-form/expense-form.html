@@ -1,0 +1,84 @@
+<h2>Add expense</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    Description
+    <input formControlName="description" />
+  </label>
+  @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+    <span class="error">Description is required.</span>
+  }
+  @if (form.controls.description.hasError('maxlength')) {
+    <span class="error">Keep it under 100 characters.</span>
+  }
+
+    <!-- Category dropdown + AI suggest button, side by side -->
+  <label>
+    Category
+    <div class="category-row">
+      <select formControlName="category">
+        <option value="" disabled>Choose a category</option>
+        @for (c of categories; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+
+      <!-- type="button" is required, otherwise this would submit the form -->
+      <button type="button" (click)="suggestCategory()" [disabled]="suggesting()">
+        {{ suggesting() ? 'Suggesting…' : 'Suggest category' }}
+      </button>
+    </div>
+  </label>
+
+  <!-- Existing validation message (unchanged) -->
+  @if (form.controls.category.touched && form.controls.category.invalid) {
+    <span class="error">Pick a category.</span>
+  }
+
+  <!-- The AI's answer: only shown once a suggestion exists -->
+  @if (suggestion(); as s) {
+    <p class="suggestion">
+      AI suggested <strong>{{ s.category }}</strong>
+      ({{ s.confidence | percent }} confident): {{ s.reason }}
+
+      <!-- Warn the user when the AI isn't sure -->
+      @if (s.confidence < 0.6) {
+        <br /><em>Low confidence, please double-check.</em>
+      }
+    </p>
+  }
+
+  <!-- Friendly error if the AI call failed -->
+  @if (suggestError()) {
+    <span class="error">{{ suggestError() }}</span>
+  }
+
+  
+  @if (form.controls.category.touched && form.controls.category.invalid) {
+    <span class="error">Pick a category.</span>
+  }
+
+  <label>
+    Amount
+    <input type="number" step="0.01" formControlName="amount" />
+  </label>
+  @if (form.controls.amount.touched && form.controls.amount.invalid) {
+    <span class="error">Amount must be at least $0.01.</span>
+  }
+
+  <label>
+    Date
+    <input type="date" formControlName="date" />
+  </label>
+  @if (form.controls.date.touched && form.controls.date.invalid) {
+    <span class="error">Date is required.</span>
+  }
+   @if (form.controls.date.hasError('futureDate')) {
+    <span class="error">Date can't be in the future.</span>
+  }
+
+  <div class="actions">
+    <button type="submit">Save</button>
+    <a routerLink="/expenses">Cancel</a>
+  </div>
+</form>

@@ -1,0 +1,18 @@
+form { display: flex; flex-direction: column; gap: 6px; max-width: 400px; }
+label { display: flex; flex-direction: column; font-weight: 600; margin-top: 8px; }
+input, select { padding: 6px; font-size: 14px; margin-top: 4px; }
+.error { color: #c0392b; font-size: 13px; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+
+/* Dropdown and button on one line; dropdown takes the remaining width */
+.category-row { display: flex; gap: 8px; margin-top: 4px; }
+.category-row select { flex: 1; margin-top: 0; }
+
+/* Light blue callout for the AI suggestion */
+.suggestion {
+  background: #eef6ff;
+  border-left: 3px solid #2b6cb0;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin: 4px 0;
+}
